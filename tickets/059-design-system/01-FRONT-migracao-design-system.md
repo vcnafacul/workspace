@@ -44,7 +44,8 @@ das bibliotecas aposentadas. É o que fazem as Tasks 1–14 do [plano](plano.md)
 ## Handoff (2026-11-23)
 
 **Onde parou:** Tasks 1–14 do [plano](plano.md) implementadas e revisadas, e a revisão final da branch
-também. Falta só o que depende de pessoas: decisões abaixo, congelamento de UI, push e PR.
+também. As decisões abaixo estão todas tomadas e a branch está enviada. Falta abrir o PR, revisar as
+capturas e combinar o congelamento de UI.
 
 - Branch `feat/059-01-design-system` no `client-vcnafacul`, HEAD `c2da18da`, 119 commits sobre
   `develop` @ `6d782d4d` (a `develop` não andou; sem rebase pendente).
@@ -52,12 +53,18 @@ também. Falta só o que depende de pessoas: decisões abaixo, congelamento de U
   `abrir-pr`, que roda as verificações.
 - Estado verificado no HEAD (2026-11-23): `yarn test:ci` 370 arquivos / 3231 testes, `yarn build` e
   `yarn build-storybook` ok, `yarn lint` 0 erros e 44 avisos (teto, ver item 3), guard estrito em zero.
-  O CI passou a rodar `yarn lint`.
+  O CI passou a rodar `yarn lint`. Os três últimos commits (`26325c29`, `796d921b`, `c2da18da`) foram
+  verificados um a um numa worktree (tsc, lint, suíte inteira).
+- **Ainda não visto no navegador:** as páginas migradas nos itens 5 e 6 só foram conferidas por teste,
+  porque a maioria pede login. Para ver, suba só o client pela stack com o `VITE_BASE_URL` apontando para
+  a api de homologação, num override do compose fora de qualquer repo (o valor vem do time, em privado), e
+  entre com um usuário de homologação. A variável no ambiente vence o `.env`. Reinicie o container depois
+  de mexer no `tailwind.config.js`.
 - O registro detalhado (cada tarefa, commits, revisões, decisões R1–R56 e achados menores adiados) está no
   ledger local `client-vcnafacul/.superpowers/sdd/plano/progress.md` (ignorado pelo git). Para retomar a
   execução, use `superpowers:subagent-driven-development` com este plano: o ledger diz onde está.
 
-**Decisões (antes do merge):**
+**Decisões (todas tomadas; 3 e 4 deixam issues para abrir):**
 1. ~~Contraste (R12)~~ **Resolvido em 2026-11-23** (`9073405c`): `orange-700` passou a `#AD5100` e o tema
    amarelo ganhou `--input: neutral-500`, e as três exceções saíram do `contrast.test.ts`. As 16 exceções do
    tema marinho ficam, com a regra "status, gráficos e `page` não entram em seções escuras" na spec §2.2 e na
@@ -80,10 +87,12 @@ também. Falta só o que depende de pessoas: decisões abaixo, congelamento de U
    `PageShell` novos em `ui/`, extraídos do `DashToolbar`/`DashListTemplate`. Todas as páginas internas da
    dash usam o cabeçalho das listagens, menos a home da dash, Matéria, Conteúdo e as telas de simulado. O
    detalhe do estudante no relatório ganhou `Button` e `SegmentedControl` (`796d921b`).
-7. Conferir no PR: `pendencias-da-questao/classificacao` — no celular, Aceitar/Rejeitar ficam atrás do
-   Dialog em tela cheia.
+7. Ainda aberto, conferir no PR: `pendencias-da-questao/classificacao` — no celular, Aceitar/Rejeitar
+   ficam atrás do Dialog em tela cheia.
 
 **Para o PR e a homologação:**
+- Abrir o PR pela skill `abrir-pr` e citar nele as mudanças de comportamento: geo passo 1 obrigatório
+  (item 4), a exceção de cor dos cards (item 5) e o cabeçalho padrão da dash (item 6).
 - Rodar `scripts/ds-screenshots.ts` (instruções no topo do arquivo) e revisar os 240 pares antes/depois;
   só 8 foram vistos um a um. O resumo do que mudou de propósito por rota está no relatório da Task 14 no
   ledger.
