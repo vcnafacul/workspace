@@ -22,6 +22,8 @@ da [spec](spec.md) §1.2 e um commit. Tudo vai num PR só para a `develop-v2`.
 - [ ] Correção (sem decisão nova): no menu lateral da dash, os ícones do lucide ficam só no traço (1,5, em
   `muted-foreground`, `primary` na página aberta). Os desenhos das matérias seguem preenchidos. Antes, o
   `fill-*` deles preenchia os ícones de traço, que ficavam sólidos e escuros.
+- [ ] Correção: na home, o texto de apoio do pré-cadastro ("Receba avisos…") passa de `text-caption`
+  (12px) para `text-body` (14px). O codemod tinha trocado `text-xs md:text-sm` por `text-caption`.
 - [ ] `yarn test` (suíte inteira), `yarn build` e `yarn build-storybook` passam.
 
 ## Notas
