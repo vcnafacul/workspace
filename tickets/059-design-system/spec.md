@@ -239,7 +239,8 @@ continua `orange-700`. O tema `marine` continua com o `cta` rosa.
 **Por quê:** o time quer o laranja da marca nos botões. O `#B35300`, que a D8 escolheu para o texto branco
 passar no contraste, é visto como "laranja queimado", e não como a cor da plataforma.
 
-**Consequência aceita:** branco sobre `#FF7600` fica em **2,68:1**. É abaixo do mínimo de texto (4,45:1, D23),
+**Consequência aceita:** branco sobre o `cta` fica em **2,66:1**. É o que o `contrast.test.ts` mede: o HSL inteiro
+do token (`28 100% 50%`) sai como `#FF7700`, e o hex `#FF7600` daria 2,68:1. É abaixo do mínimo de texto (4,45:1, D23),
 do AA (4,5:1) e até dos 3:1 que valem para bordas e gráficos. O par entra como exceção nomeada no
 `contrast.test.ts` em `:root` e nos temas que herdam o `cta`. Ele fica fora da regra, mas a razão medida fica
 travada. O painel do axe aponta todo botão `cta`.
@@ -395,7 +396,7 @@ Every primitive carries its hex in a comment. The values were generated in OKLCH
   --accent: var(--marine-100);              /* hover/highlight background in menus, rows */
   --accent-foreground: var(--marine-900);
 
-  --cta: var(--orange-500);                 /* #FF7600 — at most one per screen; white is 2.68:1 (D24) */
+  --cta: var(--orange-500);                 /* #FF7600 — at most one per screen; white is 2.66:1 (D24) */
   --cta-foreground: 0 0% 100%;
   --highlight: var(--orange-700);           /* eyebrows + highlighted words (home) */
 
@@ -717,7 +718,7 @@ Source scanning, in the style of `semComponenteNoRender.test.ts`. It runs in **r
 ### 5.3 `src/design-system/contrast.test.ts`
 
 This test parses `src/styles/tokens.css` (`:root` plus each `[data-theme]`), resolves the `var()` chains to hex, and asserts WCAG 2.x contrast:
-- **≥ 4.45:1** for every text pair (`X-foreground` on `X`; `foreground`, `muted-foreground`, `destructive`, `success`, `warning`, `info` and `highlight` on `background`/`page`/`card`/`muted` and on their own `*-muted`). It was 4.5:1 until D23. White on `cta` (2.68:1) is a named exception (D24);
+- **≥ 4.45:1** for every text pair (`X-foreground` on `X`; `foreground`, `muted-foreground`, `destructive`, `success`, `warning`, `info` and `highlight` on `background`/`page`/`card`/`muted` and on their own `*-muted`). It was 4.5:1 until D23. White on `cta` (2.66:1) is a named exception (D24);
 - **≥ 3:1** for `input`/`ring` on `background` and for each `chart-*` on `background`.
 
 It also checks that `palette.ts` equals the CSS primitives.
