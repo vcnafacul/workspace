@@ -47,7 +47,7 @@ visual novo estiver no ar.
 
 - [`spec.md`](spec.md): a spec de implementação, com o índice de decisões em §1.
 - [`plano.md`](plano.md): as tarefas de implementação, cada uma ligada a um card.
-- Cards: [01 migração](01-FRONT-migracao-design-system.md) · [02 homologação](02-QA-homologacao-design-system.md) · [03 nota e site de ajuda](03-DOCS-nota-e-site-de-ajuda.md).
+- Cards: [01 migração](01-FRONT-migracao-design-system.md) · [02 homologação](02-QA-homologacao-design-system.md) · [03 nota e site de ajuda](03-DOCS-nota-e-site-de-ajuda.md) · [04 ajustes na develop-v2](04-FRONT-ajustes-design-system.md).
 - [`planejamento/mapa.md`](planejamento/mapa.md): o mapa do wayfinder, com o resumo de cada decisão.
 - `planejamento/01…14-*.md`: as perguntas do planejamento, com a justificativa e as alternativas
   descartadas de cada decisão (antes, `tickets/` do wayfinder).

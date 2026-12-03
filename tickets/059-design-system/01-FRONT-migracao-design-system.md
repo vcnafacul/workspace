@@ -68,7 +68,7 @@ capturas e combinar o congelamento de UI.
 1. ~~Contraste (R12)~~ **Resolvido em 2026-11-23** (`9073405c`): `orange-700` passou a `#AD5100` e o tema
    amarelo ganhou `--input: neutral-500`, e as três exceções saíram do `contrast.test.ts`. As 16 exceções do
    tema marinho ficam, com a regra "status, gráficos e `page` não entram em seções escuras" na spec §2.2 e na
-   página de cores do Storybook.
+   página de cores do Storybook. **A troca do `orange-700` foi desfeita pela D23 (2026-12-03, card 04).**
 2. ~~`DashToolbar.test.tsx` fora do `test:ci` (R20)~~ **Resolvido em 2026-11-23** (`baac115b`): o
    `--exclude` saiu e o `test:ci` roda a suíte inteira (368 arquivos, 3208 testes).
 3. Teto `--max-warnings 44` (R52): **aceito o teto**. Os 44 avisos são `react-hooks/exhaustive-deps` em
