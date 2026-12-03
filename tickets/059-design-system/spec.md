@@ -43,7 +43,7 @@ Each decision's rationale and rejected options live in the planning ticket it li
 | D5 | **Dark-mode-ready structure**: semantic tokens a theme can remap; dark values are out of scope | §2.2, §8 | [map](planejamento/mapa.md) (settled while charting) |
 | D6 | Libraries kept / retired | §4 | [Which UI libraries to keep](planejamento/03-library-strategy.md) |
 | D7 | Token structure | §2.1–2.3 | [How tokens are structured](planejamento/04-token-architecture.md) |
-| D8 | Colors (amended by D23) | §2.2, §2.7, §5.3 | [Color palette](planejamento/05-color-palette.md) |
+| D8 | Colors (amended by D23 and D24) | §2.2, §2.7, §5.3 | [Color palette](planejamento/05-color-palette.md) |
 | D9 | Typography (amended by D16) | §2.4 | [Type scale](planejamento/06-type-scale.md) |
 | D10 | Spacing, radius, shadows, breakpoints, layout, z-index | §2.5–2.6 | [Spacing, radius, shadows and breakpoints](planejamento/07-spacing-radius-elevation.md) |
 | D11 | Storybook as the catalog; the vitrine stays for feature screens | §5.1 | [Permanent component catalog](planejamento/08-permanent-catalog.md) |
@@ -58,7 +58,8 @@ Each decision's rationale and rejected options live in the planning ticket it li
 | D20 | `List` for lists without columns | §3, §7.4 | §1.1 |
 | D21 | Additions to Dialog, Input, Field and StatusBadge | §3, §7.4 | §1.1 |
 | D22 | Filters stay in the page, collapsed behind "Mais filtros (N)" under 768 (replaces "Sheet for filters" from D12) | §3, §6, §7.4 | §1.1 |
-| D23 | `orange-700` volta a `#B35300`; o mínimo de contraste para texto passa a 4,45:1 (emenda a D8) | §2.2, §5.3 | §1.2 |
+| D23 | `orange-700` volta a `#B35300`; o mínimo de contraste para texto passa a 4,45:1 (emenda a D8; o botão foi substituído pela D24) | §2.2, §5.3 | §1.2 |
+| D24 | O botão `cta` volta ao laranja da marca `#FF7600` com texto branco, como exceção nomeada ao contraste (emenda a D8) | §2.2, §5.3 | §1.2 |
 
 Facts, not decisions: [Current UI inventory](planejamento/01-ui-inventory.md) · [research](pesquisa/01-ui-inventory.md), and [Options for a permanent component catalog](planejamento/02-catalog-options.md) · [research](pesquisa/02-catalog-options.md).
 
@@ -213,6 +214,9 @@ O `orange-700` volta de `#AD5100` para `#B35300` (`28 100% 35%`), o valor da D8.
 Desfaz a troca de cor da nota R12 (§2.2), feita em 2026-11-23. A troca do `--input` do tema `yellow` para
 `neutral-500` continua.
 
+> **Substituída em parte pela D24 (2026-12-03):** o botão `cta` deixou o `orange-700`. O `orange-700`
+> `#B35300` e o mínimo de 4,45:1 continuam, e o `orange-700` segue no `highlight`.
+
 **Por quê:** o `#B35300` é a cor do botão laranja decidida na D8. A troca para `#AD5100` não veio do botão,
 que tinha 5,06:1 com o texto branco. Ela veio de um par só, o `highlight` sobre `muted` (`#EBF1F8`), que
 ficava em 4,48:1. A diferença de 0,02 não justificava escurecer o laranja da marca em todas as telas.
@@ -225,6 +229,25 @@ pelo AA e aponta esse par.
 - Manter o `#AD5100`: cumpre o AA, mas muda o laranja da marca para corrigir um par que quase passava.
 - Separar os papéis, com o `cta` em `#B35300` e o `highlight` em `#AD5100`: mantém o AA, mas cria dois
   laranjas quase iguais na paleta.
+
+### D24: o botão `cta` volta ao laranja da marca, com texto branco
+
+O `--cta` passa de `orange-700` (`#B35300`) para `orange-500` (`#FF7600`), o laranja da marca, e o
+`--cta-foreground` continua branco. É a cor que os botões tinham antes do design system. O `highlight`
+continua `orange-700`. O tema `marine` continua com o `cta` rosa.
+
+**Por quê:** o time quer o laranja da marca nos botões. O `#B35300`, que a D8 escolheu para o texto branco
+passar no contraste, é visto como "laranja queimado", e não como a cor da plataforma.
+
+**Consequência aceita:** branco sobre `#FF7600` fica em **2,68:1**. É abaixo do mínimo de texto (4,45:1, D23),
+do AA (4,5:1) e até dos 3:1 que valem para bordas e gráficos. O par entra como exceção nomeada no
+`contrast.test.ts` em `:root` e nos temas que herdam o `cta`. Ele fica fora da regra, mas a razão medida fica
+travada. O painel do axe aponta todo botão `cta`.
+
+**Alternativas descartadas:**
+- `#FF7600` com texto marinho, como o `bg-orange text-marine` da `dashV2`: cumpre o AA (5,62:1), mas o
+  time quer o texto branco.
+- Manter o `#B35300` (D8 e D23): é o laranja queimado que motivou a mudança.
 
 ---
 
@@ -372,7 +395,7 @@ Every primitive carries its hex in a comment. The values were generated in OKLCH
   --accent: var(--marine-100);              /* hover/highlight background in menus, rows */
   --accent-foreground: var(--marine-900);
 
-  --cta: var(--orange-700);                 /* #B35300 — at most one per screen */
+  --cta: var(--orange-500);                 /* #FF7600 — at most one per screen; white is 2.68:1 (D24) */
   --cta-foreground: 0 0% 100%;
   --highlight: var(--orange-700);           /* eyebrows + highlighted words (home) */
 
@@ -694,7 +717,7 @@ Source scanning, in the style of `semComponenteNoRender.test.ts`. It runs in **r
 ### 5.3 `src/design-system/contrast.test.ts`
 
 This test parses `src/styles/tokens.css` (`:root` plus each `[data-theme]`), resolves the `var()` chains to hex, and asserts WCAG 2.x contrast:
-- **≥ 4.45:1** for every text pair (`X-foreground` on `X`; `foreground`, `muted-foreground`, `destructive`, `success`, `warning`, `info` and `highlight` on `background`/`page`/`card`/`muted` and on their own `*-muted`). It was 4.5:1 until D23;
+- **≥ 4.45:1** for every text pair (`X-foreground` on `X`; `foreground`, `muted-foreground`, `destructive`, `success`, `warning`, `info` and `highlight` on `background`/`page`/`card`/`muted` and on their own `*-muted`). It was 4.5:1 until D23. White on `cta` (2.68:1) is a named exception (D24);
 - **≥ 3:1** for `input`/`ring` on `background` and for each `chart-*` on `background`.
 
 It also checks that `palette.ts` equals the CSS primitives.
