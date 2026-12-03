@@ -249,6 +249,8 @@ travada. O painel do axe aponta todo botão `cta`.
 - `#FF7600` com texto marinho, como o `bg-orange text-marine` da `dashV2`: cumpre o AA (5,62:1), mas o
   time quer o texto branco.
 - Manter o `#B35300` (D8 e D23): é o laranja queimado que motivou a mudança.
+- A cor do card Cursinho do menu da dash (`identity-cursinho`, `#E05C1A`, 3,67:1 com o branco): comparada
+  lado a lado com as outras duas, ficou de fora em favor do laranja de antes do design system.
 
 ---
 
