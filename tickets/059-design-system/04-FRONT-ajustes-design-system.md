@@ -2,10 +2,10 @@
 titulo: Ajustes do design system na develop-v2
 area: FRONT
 repos: [client-vcnafacul]
-status: em-andamento      # aberto → em-andamento → em-revisao → concluido | cancelado
+status: em-revisao        # aberto → em-andamento → em-revisao → concluido | cancelado
 responsavel: GessioMori
 depende_de: [059/01]
-prs: []                   # vcnafacul/<repo>#N, preenchido pelo abrir-pr
+prs: [vcnafacul/client-vcnafacul#985] # vcnafacul/<repo>#N, preenchido pelo abrir-pr
 natureza:
 ---
 
@@ -16,7 +16,7 @@ da [spec](spec.md) §1.2 e um commit. Tudo vai num PR só para a `develop-v2`.
 
 ## Critérios de aceite
 
-- [ ] Branch `fix/059-04-ajustes-design-system`, a partir da `develop-v2`, com PR para a `develop-v2`.
+- [x] Branch `fix/059-04-ajustes-design-system`, a partir da `develop-v2`, com PR para a `develop-v2`.
 - [ ] D23: o `orange-700` é `#B35300` em `tokens.css` e `palette.ts`, e o `contrast.test.ts` usa 4,45:1 como
   mínimo para os pares de texto. A página de cores e a guia de acessibilidade do Storybook dizem 4,45:1.
 - [ ] D24: o `--cta` é `orange-500` (`#FF7600`) com texto branco, e o `contrast.test.ts` registra o par
